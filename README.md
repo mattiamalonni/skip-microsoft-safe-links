@@ -1,5 +1,9 @@
 # Skip Microsoft Safe Links
 
+[![Release](https://img.shields.io/github/v/release/mattiamalonni/skip-microsoft-safe-links)](https://github.com/mattiamalonni/skip-microsoft-safe-links/releases/latest)
+[![CI](https://github.com/mattiamalonni/skip-microsoft-safe-links/actions/workflows/ci.yml/badge.svg)](https://github.com/mattiamalonni/skip-microsoft-safe-links/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 Tired of clicking a link in Microsoft Teams only to be slowed down by a red "Checking link..." redirect page? This lightweight Google Chrome extension fixes that.
 
 It intercepts Microsoft’s link-verification screens (`teams.public.onecdn.static.microsoft` and Outlook Safe Links), strips out the tracking wrapper, and sends you straight to your destination instantly.
@@ -16,28 +20,32 @@ It intercepts Microsoft’s link-verification screens (`teams.public.onecdn.stat
 
 You can load this extension manually into your Google Chrome browser in less than a minute:
 
-1. Download or clone this project folder to your computer.
+1. Download `skip-microsoft-safelinks.zip` from the [latest release](https://github.com/mattiamalonni/skip-microsoft-safe-links/releases/latest) and unzip it.
 2. Open Google Chrome and navigate to: `chrome://extensions/`
 3. Turn on the **Developer mode** toggle switch in the top-right corner.
 4. Click the **Load unpacked** button in the top-left corner.
-5. Select the **`dist`** folder inside this project.
+5. Select the unzipped folder.
 
 The extension is now active! Any Teams or Outlook safe link you click will open instantly.
 
 ---
 
-## 🤖 Automated Updates & Publishing
+## ⚠️ Before You Use It
 
-This project is configured to update itself automatically using GitHub Actions.
+Safe Links checks every link against Microsoft's list of malicious sites. Skipping that page also skips the check, so use this extension only if you are comfortable judging links yourself and your organization allows it.
 
-Whenever you draft and publish a **New Release** on GitHub:
+## 🛠️ Development
 
-1. **GitHub automatically builds** the latest, optimized version of the extension.
-2. **A packaged `.zip` file** is attached directly to your GitHub Release page for easy download.
-3. **It uploads to the Chrome Web Store:** If you link your Google Developer Account using the Repository Secrets (`EXTENSION_ID`, `CLIENT_ID`, `CLIENT_SECRET`, `REFRESH_TOKEN`), GitHub will automatically push the update to your Chrome Web Store listing for your users.
+```bash
+npm install
+npm test
+npm run build # creates the extension in dist/
+```
+
+Publishing a new GitHub release builds the extension and attaches the `.zip` file to it.
 
 ---
 
 ## ⚖️ License
 
-This project is open-source under the **MIT License**. Feel free to share it with your coworkers or modify it!
+[MIT](LICENSE)
