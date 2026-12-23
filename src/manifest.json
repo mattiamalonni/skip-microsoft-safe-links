@@ -16,9 +16,7 @@
         "https://*.teams.public.onecdn.static.microsoft/*",
         "https://*.safelinks.protection.outlook.com/*"
       ],
-      "js": [
-        "content.js"
-      ],
+      "js": ["content.js"],
       "run_at": "document_start"
     }
   ]

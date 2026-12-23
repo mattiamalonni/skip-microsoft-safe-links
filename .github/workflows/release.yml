@@ -20,16 +20,16 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: "22"
-          cache: "npm"
+          node-version-file: .node-version
+          cache: 'npm'
 
-      # 3. Installa le dipendenze (esbuild, tsx, typescript)
+      # 3. Installa le dipendenze
       - name: Install dependencies
         run: npm ci
 
       # Blocca la release se i tipi o i test non passano
       - name: Check types and run tests
-        run: npm run typecheck && npm test
+        run: npm run check
 
       # 4. Esegue lo script di build in TypeScript per generare la cartella /dist
       - name: Build extension
