@@ -13,7 +13,8 @@ It intercepts Microsoft’s link-verification screens (`teams.public.onecdn.stat
 - **No More Waiting:** Automatically skips the intermediate Microsoft check screen.
 - **Instant Redirection:** Runs before the page even finishes loading a blank screen.
 - **Copy the Original Link:** Right-click a Safe Link in any page, such as Outlook on the web, and choose "Copy original link".
-- **Clean Whole Messages:** Click the icon of the extension and paste a text to get it back with the original links.
+- **See Where Links Go:** Click the icon of the extension and choose "Show the original links in this page" to replace all the Safe Links of a page, such as a message in Outlook on the web. It lasts until you load the page again. You can choose a keyboard shortcut in `chrome://extensions/shortcuts`.
+- **Clean Whole Messages:** Paste a text in the same popup to get it back with the original links.
 - **Under Your Control:** Turn off the automatic skip whenever you want Microsoft to check a link.
 - **Completely Private:** Runs entirely locally in your browser. It does not track, store, or transmit your link history anywhere.
 
@@ -41,13 +42,13 @@ Safe Links checks every link against Microsoft's list of malicious sites. Skippi
 
 ## 🔑 Permissions
 
-| Permission                  | Why                                                               |
-| --------------------------- | ----------------------------------------------------------------- |
-| Safe Links pages            | To skip them. The extension does not run in the other pages       |
-| `contextMenus`              | To add "Copy original link" to the menu                           |
-| `activeTab` and `scripting` | To copy the link from the current page, only when you ask for it  |
-| `clipboardWrite`            | To copy the links. The extension cannot read what you have copied |
-| `storage`                   | To remember whether to skip the pages                             |
+| Permission                  | Why                                                                              |
+| --------------------------- | -------------------------------------------------------------------------------- |
+| Safe Links pages            | To skip them. The extension does not run in the other pages                      |
+| `contextMenus`              | To add "Copy original link" to the menu                                          |
+| `activeTab` and `scripting` | To copy a link or replace the ones of the current page, only when you ask for it |
+| `clipboardWrite`            | To copy the links. The extension cannot read what you have copied                |
+| `storage`                   | To remember whether to skip the pages                                            |
 
 ## 🛠️ Development
 

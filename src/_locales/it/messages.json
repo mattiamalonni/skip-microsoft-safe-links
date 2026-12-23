@@ -12,7 +12,7 @@
     "message": "Salta le pagine Safe Links"
   },
   "cleanTitle": {
-    "message": "Trova i link originali"
+    "message": "Trova i link originali in un testo"
   },
   "cleanPlaceholder": {
     "message": "Incolla un link o un messaggio intero"
@@ -25,5 +25,22 @@
   },
   "nothingFound": {
     "message": "Qui non ci sono Safe Links."
+  },
+  "cleanPage": {
+    "message": "Mostra i link originali in questa pagina"
+  },
+  "pageCleaned": {
+    "message": "Link originali mostrati: $COUNT$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageWithoutLinks": {
+    "message": "In questa pagina non ci sono Safe Links."
+  },
+  "pageNotAllowed": {
+    "message": "Chrome non permette alle estensioni di modificare questa pagina."
   }
 }

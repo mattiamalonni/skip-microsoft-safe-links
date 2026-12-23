@@ -1,8 +1,11 @@
+import { cleanPage } from './page.ts';
 import { getDestination, SAFE_LINK_PATTERNS } from './safe-link.ts';
 
 const MENU_ITEM = 'copy-original-link';
 
-chrome.runtime.onInstalled.addListener(() => {
+chrome.runtime.onInstalled.addListener(async () => {
+  // An update of the extension runs this again
+  await chrome.contextMenus.removeAll();
   chrome.contextMenus.create({
     id: MENU_ITEM,
     title: chrome.i18n.getMessage('copyOriginalLink'),
@@ -29,9 +32,9 @@ function copy(text: string): boolean {
   return isCopied;
 }
 
-async function showBadge(tabId: number, isCopied: boolean): Promise<void> {
-  await chrome.action.setBadgeBackgroundColor({ tabId, color: isCopied ? '#1a7f37' : '#cf222e' });
-  await chrome.action.setBadgeText({ tabId, text: isCopied ? '✓' : '!' });
+async function showBadge(tabId: number, isDone: boolean, text = '✓'): Promise<void> {
+  await chrome.action.setBadgeBackgroundColor({ tabId, color: isDone ? '#1a7f37' : '#cf222e' });
+  await chrome.action.setBadgeText({ tabId, text: isDone ? text : '!' });
   setTimeout(() => {
     // The tab can be closed in the meantime
     chrome.action.setBadgeText({ tabId, text: '' }).catch(() => {});
@@ -54,4 +57,10 @@ chrome.contextMenus.onClicked.addListener(async ({ menuItemId, linkUrl }, tab) =
     // Chrome does not let extensions run in some pages, such as the Web Store
   }
   await showBadge(tab.id, isCopied);
+});
+
+chrome.commands.onCommand.addListener(async (command, tab) => {
+  if (command !== 'clean-page' || tab?.id === undefined) return;
+  const count = await cleanPage(tab.id);
+  await showBadge(tab.id, count !== null, String(count));
 });

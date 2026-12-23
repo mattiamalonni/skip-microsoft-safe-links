@@ -67,6 +67,16 @@ body {
   translate: 16px;
 }
 
+.page {
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.page button {
+  margin-top: 0;
+}
+
 .title {
   display: block;
   margin-bottom: 6px;
@@ -115,13 +125,15 @@ button {
   outline-offset: 2px;
 }
 
-#status {
+#status,
+#page-status {
   margin: 8px 0 0;
   color: var(--muted);
   font-size: 13px;
 }
 
-#status:empty {
+#status:empty,
+#page-status:empty {
   display: none;
 }
 

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.0
+
+### Added
+
+- "Show the original links in this page" in the popup, which replaces all the Safe Links of the open page, such as a message in Outlook on the web.
+- Keyboard shortcut for it, to choose in `chrome://extensions/shortcuts`.
+
+### Fixed
+
+- An update of the extension logged an error about its menu.
+
 ## 1.1.0
 
 ### Added

@@ -12,7 +12,7 @@
     "message": "Skip Safe Links pages"
   },
   "cleanTitle": {
-    "message": "Find the original links"
+    "message": "Find the original links in a text"
   },
   "cleanPlaceholder": {
     "message": "Paste a link, or a whole message"
@@ -25,5 +25,22 @@
   },
   "nothingFound": {
     "message": "There are no Safe Links here."
+  },
+  "cleanPage": {
+    "message": "Show the original links in this page"
+  },
+  "pageCleaned": {
+    "message": "Original links shown: $COUNT$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageWithoutLinks": {
+    "message": "There are no Safe Links in this page."
+  },
+  "pageNotAllowed": {
+    "message": "Chrome does not let extensions change this page."
   }
 }

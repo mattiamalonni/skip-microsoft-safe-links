@@ -95,3 +95,21 @@ test('has the same version everywhere, and every translation', async () => {
   );
   assert.deepEqual(Object.keys(it), Object.keys(en));
 });
+
+test('has the text of every message it uses', async () => {
+  const messages = await readJson('_locales/en/messages.json');
+  const files = await Promise.all(
+    ['manifest.json', 'popup.html', 'popup.ts', 'background.ts'].map((file) =>
+      readFile(new URL(`../src/${file}`, import.meta.url), 'utf8'),
+    ),
+  );
+  const names = [
+    ...files
+      .join('\n')
+      .matchAll(
+        /__MSG_(\w+)__|data-(?:message|placeholder)="(\w+)"|(?:translate|getMessage)\('(\w+)'/g,
+      ),
+  ].map(([, ...groups]) => groups.find(Boolean)!);
+  assert.ok(names.length > 10);
+  assert.deepEqual(new Set(names), new Set(Object.keys(messages)));
+});
