@@ -12,7 +12,12 @@ It intercepts Microsoft’s link-verification screens (`teams.public.onecdn.stat
 
 - **No More Waiting:** Automatically skips the intermediate Microsoft check screen.
 - **Instant Redirection:** Runs before the page even finishes loading a blank screen.
+- **Copy the Original Link:** Right-click a Safe Link in any page, such as Outlook on the web, and choose "Copy original link".
+- **Clean Whole Messages:** Click the icon of the extension and paste a text to get it back with the original links.
+- **Under Your Control:** Turn off the automatic skip whenever you want Microsoft to check a link.
 - **Completely Private:** Runs entirely locally in your browser. It does not track, store, or transmit your link history anywhere.
+
+<img src="docs/popup.png" alt="The popup of the extension, with a message and its original links" width="340" />
 
 ---
 
@@ -33,6 +38,16 @@ The extension is now active! Any Teams or Outlook safe link you click will open 
 ## ⚠️ Before You Use It
 
 Safe Links checks every link against Microsoft's list of malicious sites. Skipping that page also skips the check, so use this extension only if you are comfortable judging links yourself and your organization allows it.
+
+## 🔑 Permissions
+
+| Permission                  | Why                                                               |
+| --------------------------- | ----------------------------------------------------------------- |
+| Safe Links pages            | To skip them. The extension does not run in the other pages       |
+| `contextMenus`              | To add "Copy original link" to the menu                           |
+| `activeTab` and `scripting` | To copy the link from the current page, only when you ask for it  |
+| `clipboardWrite`            | To copy the links. The extension cannot read what you have copied |
+| `storage`                   | To remember whether to skip the pages                             |
 
 ## 🛠️ Development
 

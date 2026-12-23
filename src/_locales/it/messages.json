@@ -1,0 +1,29 @@
+{
+  "language": {
+    "message": "it"
+  },
+  "description": {
+    "message": "Salta le pagine Safe Links di Microsoft Teams e Outlook, e copia i link originali."
+  },
+  "copyOriginalLink": {
+    "message": "Copia link originale"
+  },
+  "skipAutomatically": {
+    "message": "Salta le pagine Safe Links"
+  },
+  "cleanTitle": {
+    "message": "Trova i link originali"
+  },
+  "cleanPlaceholder": {
+    "message": "Incolla un link o un messaggio intero"
+  },
+  "copy": {
+    "message": "Copia"
+  },
+  "copied": {
+    "message": "Copiato."
+  },
+  "nothingFound": {
+    "message": "Qui non ci sono Safe Links."
+  }
+}

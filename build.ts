@@ -5,14 +5,19 @@ import { build } from 'esbuild';
 await rm('dist', { recursive: true, force: true });
 
 await build({
-  entryPoints: ['src/content.ts'],
+  entryPoints: ['src/background.ts', 'src/content.ts', 'src/popup.ts'],
+  format: 'esm',
   outdir: 'dist',
   bundle: true,
   minify: true,
-  target: 'chrome120',
+  target: 'chrome123',
 });
 
-await cp('src/manifest.json', 'dist/manifest.json');
+await Promise.all(
+  ['manifest.json', 'popup.html', 'popup.css', '_locales'].map((file) =>
+    cp(`src/${file}`, `dist/${file}`, { recursive: true }),
+  ),
+);
 await cp('src/icons', 'dist/icons', {
   recursive: true,
   filter: (source) => !source.endsWith('.svg'),

@@ -1,6 +1,6 @@
 {
   "name": "skip-microsoft-safe-links",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Chrome extension that skips Microsoft Teams and Outlook Safe Links redirection screens",
   "scripts": {
     "build": "node build.ts",
@@ -16,6 +16,7 @@
   "author": "Mattia Malonni",
   "license": "MIT",
   "devDependencies": {
+    "@types/chrome": "^0.3.10",
     "@types/node": "^26.6.12",
     "esbuild": "^0.28.2",
     "oxfmt": "^0.84.0",

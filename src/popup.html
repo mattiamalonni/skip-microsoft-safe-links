@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Skip Microsoft Safe Links</title>
+    <link rel="stylesheet" href="popup.css" />
+    <script src="popup.js" type="module"></script>
+  </head>
+  <body>
+    <label class="toggle">
+      <span data-message="skipAutomatically"></span>
+      <input id="skip" type="checkbox" role="switch" />
+    </label>
+
+    <label class="title" for="input" data-message="cleanTitle"></label>
+    <textarea id="input" rows="4" spellcheck="false" data-placeholder="cleanPlaceholder"></textarea>
+
+    <section id="result" hidden>
+      <output id="output" for="input"></output>
+      <button id="copy" type="button" data-message="copy"></button>
+    </section>
+    <p id="status" role="status"></p>
+  </body>
+</html>
